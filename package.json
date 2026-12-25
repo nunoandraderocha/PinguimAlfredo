@@ -1,0 +1,1 @@
+{"name":"pinguim-alfredo","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test"},"description":"Aventura top-down de puzzles com o Pinguim Alfredo"}
