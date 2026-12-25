@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {nextPosition,collectPiece,canBuildRaft,canLeaveMaze,jellyDamage,reachable} from "../src/game/rules.js";
+test("movement respects map bounds and obstacles",()=>{assert.deepEqual(nextPosition({x:1,y:1},"right",4,4,[{x:2,y:1}]),null);assert.deepEqual(nextPosition({x:0,y:0},"left",4,4),null);assert.deepEqual(nextPosition({x:1,y:1},"down",4,4),{x:1,y:2})});
+test("LEGO collection is unique and raft needs six pieces",()=>{let bag=[];for(let i=0;i<6;i++)bag=collectPiece(bag,"p"+i);bag=collectPiece(bag,"p0");assert.equal(bag.length,6);assert.equal(canBuildRaft(bag),true);assert.equal(canBuildRaft(bag.slice(0,5)),false)});
+test("maze exit requires shield and jelly damages only without shield",()=>{assert.equal(canLeaveMaze(false),false);assert.equal(canLeaveMaze(true),true);assert.equal(jellyDamage(3,false),2);assert.equal(jellyDamage(3,true),3);assert.equal(jellyDamage(1,false),0)});
+test("maze route from start to shield and exit is connected",()=>{const walls=[];for(let y=2;y<13;y++)if(y!==5)walls.push({x:5,y});for(let y=1;y<12;y++)if(y!==8)walls.push({x:11,y});for(let y=3;y<14;y++)if(y!==10)walls.push({x:16,y});assert.equal(reachable({x:1,y:1},{x:9,y:7},20,15,walls),true);assert.equal(reachable({x:9,y:7},{x:18,y:13},20,15,walls),true)});
