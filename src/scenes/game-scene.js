@@ -65,7 +65,7 @@ export class GameScene extends Phaser.Scene{
   onEnterTile(){
     if(this.level===1){
       const piece=LEGO.find(p=>p.x===this.position.x&&p.y===this.position.y);
-      if(piece&&!this.inventory.includes(piece.id)){this.inventory.push(piece.id);this.items.add(this.add.text(piece.x*T+T/2,piece.y*T+T/2,"",{fontSize:"1px"}));this.removeLabelAt(piece.x,piece.y);this.say("Boa! Encontraste uma peça LEGO.");}
+      if(piece&&!this.inventory.includes(piece.id)){this.inventory.push(piece.id);this.removeLabelAt(piece.x,piece.y);this.say("Boa! Encontraste uma peça LEGO.");}
     }else{
       const jelly=JELLIES.some(p=>p.x===this.position.x&&p.y===this.position.y);
       if(jelly){const old=this.health;this.health=jellyDamage(this.health,this.hasShield);if(old!==this.health)this.say("Ai! Uma alforreca picou o Alfredo.");else this.say("O escudo protegeu-te da alforreca!");if(this.health===0){this.say("O Alfredo ficou sem energia. Vamos tentar novamente.");this.time.delayedCall(900,()=>this.renderLevel());}}
